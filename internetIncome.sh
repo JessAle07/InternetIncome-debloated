@@ -300,7 +300,7 @@ start_containers() {
     idlepay_has_proxies=false
     [ "$USE_DIRECT_CONNECTION" = true ] && idlepay_direct=on
     if [ "$USE_PROXIES" = true ] && [ -f "$proxies_file" ]; then
-      grep -E '^[[:space:]]*(socks5|socks5h|http|https)://' "$proxies_file" > "$idlepay_proxies_file"
+        grep -Ev '^[[:space:]]*(#|$)' "$proxies_file" > "$idlepay_proxies_file"
       if [ -s "$idlepay_proxies_file" ]; then
         idlepay_has_proxies=true
         idlepay_args+=(-v "$PWD/$idlepay_proxies_file:/proxies.txt:ro")
